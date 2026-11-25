@@ -63,12 +63,13 @@ vim.keymap.set("n", "<leader>l", "<cmd>Pack<cr>", { desc = "Pack" })
 vim.keymap.set("v", "<leader>j", "J", { desc = "Join" })
 vim.keymap.set("v", "J", "j", { desc = "Shift-J is j in v mode" })
 vim.keymap.set("v", "K", "k", { desc = "Shift-K is k in v mode" })
--- Save on Ctrl+S
+-- Save on Ctrl+S or Space+S
 vim.keymap.set("n", "<C-S>", ":update<CR>", { silent = true, noremap = true })
 vim.keymap.set("i", "<C-S>", "<Esc>:update<CR>", { silent = true, noremap = true })
+vim.keymap.set("n", "<leader>s", ":update<CR>", { silent = true, noremap = true, desc = "Save" })
 -- buffer movements
-vim.keymap.set("n", "zl", ":bprev<CR>", { silent = true, noremap = true })
-vim.keymap.set("n", "zr", ":bnext<CR>", { silent = true, noremap = true })
+vim.keymap.set("n", "<C-Left>", ":bprev<CR>", { silent = true, noremap = true })
+vim.keymap.set("n", "<C-Right>", ":bnext<CR>", { silent = true, noremap = true })
 vim.keymap.set("n", "<C-w>", function() Snacks.bufdelete.delete() end,
     { desc = "Delete buffer", nowait = true })
 -- file explorer

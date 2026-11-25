@@ -19,5 +19,6 @@ if ! echo "$envs" | grep -qx "$selected_env"; then
     conda create -y -n "$selected_env" python=3.10
 fi
 
-# Send activation command to current tmux pane
-tmux send-keys "conda activate $selected_env" C-m
+# Send activation command to current Rex pane
+rex send -s "$REX_SESSION" -b "$REX_BLOCK" "conda activate $selected_env"
+rex send-key -s "$REX_SESSION" -b "$REX_BLOCK" enter
