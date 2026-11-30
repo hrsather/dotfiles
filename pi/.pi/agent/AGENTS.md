@@ -1,0 +1,1 @@
+../../../claude/.claude/global-rules.md

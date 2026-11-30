@@ -29,3 +29,9 @@ claude plugin install <plugin>@<marketplace>
 A marketplace repo has `.claude-plugin/marketplace.json` and `plugins/<name>/` with `.claude-plugin/plugin.json`, `skills/<skill>/SKILL.md`, and optionally `hooks/hooks.json` (see ai-skills). Test local edits with `claude --plugin-dir <repo>/plugins/<name>`, then push and run `claude plugin marketplace update <marketplace>`.
 
 Repo-specific skills live in that repo's `.claude/skills/` (e.g. homelab's cluster skills).
+
+## Agent instructions and pi
+
+Global rules live in `claude/.claude/global-rules.md`, shared by Claude Code and [pi](https://pi.dev). `claude/.claude/CLAUDE.md` imports it with `@global-rules.md` and adds the Claude-only work import. `pi/.pi/agent/AGENTS.md` symlinks to the same file. It isn't named `AGENTS.md` in `~/.claude/` because Claude Code also loads `.claude/AGENTS.md` from parent directories, which would load the rules twice in repos under `~`.
+
+pi loads skills from marketplace repos as pi packages, listed under `packages` in `pi/.pi/agent/settings.json`. A repo becomes one by adding a `package.json` with a `pi.skills` path (see ai-skills). `auth.json`, `sessions/` and `models-store.json` in `~/.pi/agent/` stay local and untracked.
