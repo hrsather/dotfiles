@@ -1,1 +1,1 @@
-../../../claude/.claude/AGENTS.md
+../../../claude/.claude/global-rules.md

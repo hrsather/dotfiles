@@ -1,6 +1,11 @@
 btop/.config/btop/btop.log
 nvim/.config/nvim/lazy-lock.json
 
+# pi runtime state (auth.json, sessions, package clones) if stow folds ~/.pi into the repo
+pi/.pi/agent/*
+!pi/.pi/agent/settings.json
+!pi/.pi/agent/AGENTS.md
+
 # Credentials
 *.pem
 *.key
