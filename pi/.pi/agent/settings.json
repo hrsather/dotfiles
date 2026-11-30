@@ -3,6 +3,7 @@
   "defaultProvider": "opencode-go",
   "defaultModel": "kimi-k3.1-pro",
   "packages": [
-    "git:github.com/hrsather/ai-skills"
+    "git:github.com/hrsather/ai-skills",
+    "npm:@tintinweb/pi-subagents@0.26.3"
   ]
 }
