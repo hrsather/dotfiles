@@ -53,7 +53,7 @@ conda config --add envs_dirs "$HOME/.conda/envs"
 nvim --headless "+lua vim.pack.update()" +qa
 
 # Stow all packages
-packages=("zsh" "btop" "nvim" "ghostty" "aerospace" "karabiner" "hushlogin" "git" "ruff" "lazygit" "claude" "rex")
+packages=("zsh" "btop" "nvim" "ghostty" "aerospace" "karabiner" "hushlogin" "git" "ruff" "lazygit" "claude" "rex" "pi")
 for package in "${packages[@]}"; do
     stow --dir="$DOTFILES_DIR" --target="$HOME" --restow "$package"
 done
@@ -69,6 +69,9 @@ npm update -g
 
 # Install/Update OpenSpec
 npm install -g --allow-scripts=@fission-ai/openspec @fission-ai/openspec@latest
+
+# Install/Update pi
+npm install -g --ignore-scripts @earendil-works/pi-coding-agent@latest
 
 # Update submodules
 git -C "$DOTFILES_DIR" submodule update --init --recursive
