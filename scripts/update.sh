@@ -53,7 +53,7 @@ conda config --add envs_dirs "$HOME/.conda/envs"
 nvim --headless "+lua vim.pack.update()" +qa
 
 # Stow all packages
-packages=("zsh" "btop" "nvim" "ghostty" "aerospace" "karabiner" "hushlogin" "git" "ruff" "lazygit" "claude" "rex" "pi" "forge")
+packages=("zsh" "btop" "nvim" "ghostty" "aerospace" "karabiner" "hushlogin" "git" "ruff" "lazygit" "claude" "rex" "pi")
 for package in "${packages[@]}"; do
     stow --dir="$DOTFILES_DIR" --target="$HOME" --restow "$package"
 done
@@ -75,6 +75,12 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent@latest
 
 # Install/Update forge and its launchd agent (needs the forge checkout; secrets and setup: forge's SETUP.md)
 if [ -d "$HOME/Repos/forge" ]; then
+    # The config lives in the private forge repo; link ~/.config/forge to it
+    if [ -L "$HOME/.config/forge" ] || [ ! -e "$HOME/.config/forge" ]; then
+        ln -sfn "$HOME/Repos/forge/config" "$HOME/.config/forge"
+    else
+        echo "forge: ~/.config/forge is a real folder; move it aside to link it to ~/Repos/forge/config"
+    fi
     uv tool install --force --editable "$HOME/Repos/forge"
     if "$HOME/.local/bin/forge" doctor >/dev/null; then
         "$HOME/.local/bin/forge" install
