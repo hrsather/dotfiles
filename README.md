@@ -38,4 +38,4 @@ pi loads skills from marketplace repos as pi packages, listed under `packages` i
 
 ## forge
 
-`forge/.config/forge/config.toml` configures [forge](https://github.com/hrsather/forge), which runs Linear issues as Claude sessions in Rex. `update.sh` installs it from `~/Repos/forge` with `uv tool install` and runs `forge install` to load its launchd agent. Secrets (Linear and GitHub App credentials, and the owner's Linear email) live in the Keychain under account `forge`, never in this repo.
+`forge/.config/forge/config.toml` configures forge (private, hrsather/forge), which runs Linear issues as Claude sessions in Rex. `update.sh` installs it from `~/Repos/forge` with `uv tool install` and runs `forge install` to load its launchd agent. Secrets (Linear and GitHub App credentials, and the owner's Linear email) live in the Keychain under account `forge`, never in this repo.

@@ -76,7 +76,11 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent@latest
 # Install/Update forge and its launchd agent (needs the forge checkout; secrets and setup: forge's SETUP.md)
 if [ -d "$HOME/Repos/forge" ]; then
     uv tool install --force --editable "$HOME/Repos/forge"
-    "$HOME/.local/bin/forge" install
+    if "$HOME/.local/bin/forge" doctor >/dev/null; then
+        "$HOME/.local/bin/forge" install
+    else
+        echo "forge: setup incomplete, launchd agent not installed (run: forge doctor)"
+    fi
 fi
 
 # Update submodules
