@@ -82,6 +82,9 @@ source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 # trash-cli
 export PATH="/opt/homebrew/opt/trash-cli/bin:$PATH"
 
+# uv tools (forge)
+export PATH="$HOME/.local/bin:$PATH"
+
 # powerlevel10k
 source $(brew --prefix)/share/powerlevel10k/powerlevel10k.zsh-theme
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
