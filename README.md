@@ -38,4 +38,4 @@ pi loads skills from marketplace repos as pi packages, listed under `packages` i
 
 ## forge
 
-forge (private, hrsather/forge) runs Linear issues as Claude sessions in Rex. Its config lives in that repo at `config/config.toml`, so private details stay out of this public repo; `update.sh` links `~/.config/forge` to `~/Repos/forge/config`, installs forge from `~/Repos/forge` with `uv tool install` and runs `forge install` to load its launchd agent. Secrets (Linear and GitHub App credentials, and the owner's Linear email) live in the Keychain under account `forge`, never in this repo.
+forge (private, hrsather/forge) runs Linear issues as Claude sessions in Rex. All of its config lives in forge and the private repo hrsather/forge-pipelines, never in this repo or the home folder; `update.sh` installs forge from `~/Repos/forge` with `uv tool install` and runs `forge install` to load its launchd agent. Secrets (Linear and GitHub App credentials, and the owner's Linear email) live in the Keychain under account `forge`, never in this repo.
