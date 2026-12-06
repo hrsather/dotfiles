@@ -75,14 +75,6 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent@latest
 
 # Install/Update forge and its launchd agent (needs the forge checkout; secrets and setup: forge's SETUP.md)
 if [ -d "$HOME/Repos/forge" ]; then
-    # The config lives in the private hrsather/forge-pipelines repo; the local file only points at it
-    if [ -L "$HOME/.config/forge" ]; then
-        rm "$HOME/.config/forge"
-    fi
-    if [ ! -e "$HOME/.config/forge/config.toml" ]; then
-        mkdir -p "$HOME/.config/forge"
-        printf 'pipelines_repo = "hrsather/forge-pipelines"\n' > "$HOME/.config/forge/config.toml"
-    fi
     uv tool install --force --editable "$HOME/Repos/forge"
     if "$HOME/.local/bin/forge" doctor >/dev/null; then
         "$HOME/.local/bin/forge" install
