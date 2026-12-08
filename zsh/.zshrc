@@ -1,3 +1,6 @@
+# Non-login shells (e.g. panes Rex restores) skip ~/.zprofile, so load Homebrew here too
+(( $+commands[brew] )) || eval "$(/opt/homebrew/bin/brew shellenv)"
+
 # OPENSPEC:START
 # OpenSpec shell completions configuration
 fpath=("$HOME/.zsh/completions" $fpath)
