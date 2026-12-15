@@ -31,10 +31,58 @@ local function remember_session(session_id)
   end
 end
 
+-- When each session was last looked at, so a finished program it already
+-- showed doesn't count as needing attention. Rex's own session switching
+-- (cmd+1..9, shift+cmd+k) doesn't run this config, so it isn't recorded.
+local seen_file = home .. "/.cache/rex-session-seen.json"
+
+local function seen_times()
+  local f = io.open(seen_file, "r")
+  if f == nil then return {} end
+  local seen = rex.json.decode(f:read("*a") or "")
+  f:close()
+  return type(seen) == "table" and seen or {}
+end
+
+local function mark_seen(ids)
+  local seen = seen_times()
+  for _, id in pairs(ids) do seen[id] = os.time() end
+  local f = io.open(seen_file, "w")
+  if f then
+    f:write(rex.json.encode(seen))
+    f:close()
+  end
+  return seen
+end
+
+-- program_status timestamps are in local time, like os.time
+local function parse_time(s)
+  local y, mo, d, h, mi, sec = (s or ""):match("^(%d+)-(%d+)-(%d+)T(%d+):(%d+):(%d+)")
+  if y == nil then return 0 end
+  return os.time{ year = y, month = mo, day = d, hour = h, min = mi, sec = sec }
+end
+
+local alerting = { blocked = true, done = true, error = true }
+
+-- A program in the session started waiting on the user, finished or failed
+-- since the session was last seen
+local function needs_attention(session_id, seen_at)
+  rex.call("session.attach", { session_id = session_id })
+  local list = rex.call("session.list_blocks", { session_id = session_id })
+  for _, b in ipairs(list and list.blocks or {}) do
+    local st = rex.call("block.method", { session_id = session_id, block_id = b.block_id, method = "program_status" })
+    for _, rec in ipairs(st and st.records or {}) do
+      if alerting[rec.state] and parse_time(rec.updated_at) > seen_at then return true end
+    end
+  end
+  return false
+end
+
 local function switch_session(ctx, session_id, window_id)
   if session_id == ctx.session_id then return end
   if ctx.session_id then remember_session(ctx.session_id) end
   remember_session(session_id)
+  mark_seen({ ctx.session_id, session_id })
   rex.client.queue("session.select", { session_id = session_id, window_id = window_id })
 end
 
@@ -120,6 +168,7 @@ rex.action{
     if last_press.session ~= nil and last_press.session ~= s then
       remember_session(last_press.session)
       remember_session(s)
+      mark_seen({ last_press.session, s })
     end
 
     local view = rex.call("session.view", { session_id = s })
@@ -185,14 +234,23 @@ rex.action{
   run   = function(ctx, args)
     local r, err = rex.call("session.list")
     if r == nil then error(err, 0) end
-    -- Most recently used first, then never-used sessions, then this one
+    -- Sessions needing attention first, then most recently used, then
+    -- never-used sessions, then this one
     local rank = {}
     for i, id in ipairs(recent_sessions()) do rank[id] = i end
+    local seen = mark_seen({ ctx.session_id })
     local items = {}
     for i, s in ipairs(r.sessions or {}) do
       local order = rank[s.session_id] or (1000 + i)
-      if s.session_id == ctx.session_id then order = math.huge end
-      table.insert(items, { id = s.session_id, title = s.label, icon = "terminal", order = order })
+      local item = { id = s.session_id, title = s.label, icon = "terminal" }
+      if s.session_id == ctx.session_id then
+        order = math.huge
+      elseif needs_attention(s.session_id, seen[s.session_id] or 0) then
+        item.detail = "●"
+        order = order - 10000
+      end
+      item.order = order
+      table.insert(items, item)
     end
     table.sort(items, function(a, b) return a.order < b.order end)
     for _, item in ipairs(items) do item.order = nil end
