@@ -12,7 +12,6 @@ Skills are Claude Code plugins, never symlinks. Every marketplace and plugin is 
 | Tier | Marketplace repo | Plugins |
 |---|---|---|
 | Public, generic | [hrsather/ai-skills](https://github.com/hrsather/ai-skills) | `sdlc` (ship workflow + hooks) |
-| Private, personal and side businesses | hrsather/personal-skills | `life` |
 | Work | the work skills repo (to be added) | work plugins |
 
 A machine that can't reach a marketplace (e.g. the personal machine and the work repo) skips it and starts normally (tested with a nonexistent GitHub marketplace), so one settings file serves every machine.
