@@ -37,7 +37,6 @@
   },
   "enabledPlugins": {
     "sdlc@ai-skills": true,
-    "life@personal-skills": true,
     "lua-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
@@ -45,12 +44,6 @@
       "source": {
         "source": "github",
         "repo": "hrsather/ai-skills"
-      }
-    },
-    "personal-skills": {
-      "source": {
-        "source": "github",
-        "repo": "hrsather/personal-skills"
       }
     }
   },
